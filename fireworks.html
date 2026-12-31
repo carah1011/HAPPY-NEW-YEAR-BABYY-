@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year My Princess 🎆</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    #fireworks-canvas {
+      z-index: 1;
+    }
+    .finale-message {
+      pointer-events: none;
+    }
+    .btn {
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <canvas id="particles-canvas"></canvas>
+  <canvas id="fireworks-canvas"></canvas>
+
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="letter.html">Letter</a>
+    <a href="wishes.html">Wishes</a>
+    <a href="fireworks.html" class="active">Finale</a>
+  </nav>
+
+  <div class="page">
+    <div class="finale-message">
+      <p class="subtitle">Click anywhere to make fireworks ✨</p>
+      <h1 class="iloveyou">I Love You</h1>
+      <p class="subtitle" style="margin-top: -5px;">My Princess • My Baby Girl</p>
+      <div class="year" style="font-size: 2.6rem; letter-spacing: 6px;">2027</div>
+      <p class="romantic-text" style="max-width: 400px; margin: 15px auto;">
+        I LOVEEE YOUUUU SOOO MUCHHHH MY PRINCESSS<br>
+        HAPPY NEW YEAR, BABYYYYY !!!!!
+      </p>
+      <p class="click-hint">Tap the sky • Make a wish • Feel my love</p>
+      <a href="index.html" class="btn" style="margin-top: 35px;">Start Over ❤️</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="fireworks.js"></script>
+</body>
+</html>

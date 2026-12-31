@@ -1,0 +1,422 @@
+/* ===== Romantic New Year Love Site - Ultra Cute 3D Edition ===== */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --pink: #ff6b9d;
+  --deep-pink: #ff2e63;
+  --gold: #ffd700;
+  --soft-gold: #ffeaa7;
+  --purple: #a29bfe;
+  --lavender: #dfe6e9;
+  --dark: #0f0c29;
+  --darker: #0a0818;
+  --glow: 0 0 20px rgba(255, 107, 157, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: var(--darker);
+  color: #fff;
+}
+
+/* ===== Background Canvas ===== */
+#particles-canvas, #fireworks-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== Floating Hearts ===== */
+.heart {
+  position: fixed;
+  font-size: 20px;
+  color: var(--pink);
+  opacity: 0.7;
+  animation: floatHeart linear infinite;
+  z-index: 1;
+  pointer-events: none;
+  text-shadow: 0 0 10px var(--pink);
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-20vh) rotate(360deg) scale(1.2); opacity: 0; }
+}
+
+/* ===== Navigation ===== */
+.nav {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  gap: 12px;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.nav a:hover, .nav a.active {
+  background: var(--pink);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+/* ===== Page Container ===== */
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  z-index: 2;
+}
+
+/* ===== 3D Card ===== */
+.card-3d {
+  perspective: 1200px;
+  margin: 20px;
+}
+
+.card-inner {
+  position: relative;
+  width: 340px;
+  max-width: 90vw;
+  min-height: 420px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.card-inner:hover {
+  transform: rotateY(8deg) rotateX(5deg) scale(1.03);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 25px 50px rgba(0,0,0,0.4),
+    0 0 40px rgba(255, 107, 157, 0.15),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 30px;
+  text-align: center;
+}
+
+/* ===== Typography ===== */
+.title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.8rem, 8vw, 4.5rem);
+  background: linear-gradient(90deg, #ff6b9d, #ffd700, #ff6b9d);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shine 4s linear infinite;
+  text-shadow: 0 0 30px rgba(255, 107, 157, 0.4);
+  margin-bottom: 10px;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+.subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--soft-gold);
+  margin-bottom: 25px;
+}
+
+.romantic-text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.9);
+  max-width: 320px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 36px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: white;
+  background: linear-gradient(135deg, var(--pink), var(--deep-pink));
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(255, 46, 99, 0.4);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(255, 46, 99, 0.6);
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  transform: scale(0);
+  transition: transform 0.5s;
+}
+
+.btn:hover::after {
+  transform: scale(1);
+}
+
+/* ===== Entrance specific ===== */
+.portal {
+  position: relative;
+}
+
+.portal .big-heart {
+  font-size: 80px;
+  animation: pulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px var(--pink));
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.year {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 8px;
+  text-shadow: 0 0 20px var(--gold);
+  margin: 15px 0;
+}
+
+/* ===== Letter page ===== */
+.letter-box {
+  max-width: 600px;
+  width: 100%;
+  background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  padding: 40px 35px;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.letter-box::before {
+  content: '💌';
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  background: var(--darker);
+  padding: 0 15px;
+}
+
+.typewriter {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.35rem;
+  line-height: 1.9;
+  color: #fff;
+  min-height: 280px;
+  white-space: pre-wrap;
+}
+
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.2em;
+  background: var(--pink);
+  animation: blink 0.8s infinite;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ===== Wishes grid ===== */
+.wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+.wish-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 28px 22px;
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  cursor: default;
+}
+
+.wish-card:hover {
+  transform: translateY(-12px) rotateX(6deg) scale(1.03);
+  box-shadow: 0 20px 40px rgba(255, 107, 157, 0.25);
+  border-color: var(--pink);
+}
+
+.wish-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.wish-card h3 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5rem;
+  color: var(--soft-gold);
+  margin-bottom: 10px;
+}
+
+.wish-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ===== Fireworks page ===== */
+.finale-message {
+  text-align: center;
+  z-index: 5;
+  position: relative;
+}
+
+.iloveyou {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  background: linear-gradient(90deg, #ff6b9d, #ffd700, #ff6b9d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shine 3s linear infinite;
+  margin: 20px 0;
+}
+
+.click-hint {
+  margin-top: 25px;
+  font-size: 0.95rem;
+  opacity: 0.7;
+  animation: fadeInOut 2.5s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .nav {
+    top: 10px;
+    right: 10px;
+    gap: 8px;
+  }
+  .nav a {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .letter-box {
+    padding: 30px 20px;
+  }
+  .card-inner {
+    width: 300px;
+    min-height: 380px;
+  }
+}
+
+/* ===== Soft glow orbs ===== */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  z-index: 0;
+  pointer-events: none;
+  animation: orbFloat 12s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 300px;
+  height: 300px;
+  background: var(--pink);
+  top: 10%;
+  left: 5%;
+}
+
+.orb-2 {
+  width: 250px;
+  height: 250px;
+  background: var(--purple);
+  bottom: 15%;
+  right: 8%;
+  animation-delay: -4s;
+}
+
+.orb-3 {
+  width: 200px;
+  height: 200px;
+  background: var(--gold);
+  top: 50%;
+  left: 40%;
+  animation-delay: -7s;
+}
+
+@keyframes orbFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -40px) scale(1.15); }
+}
